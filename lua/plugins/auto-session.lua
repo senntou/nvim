@@ -24,6 +24,6 @@ return {
 
   config = function(_, opts)
     require('auto-session').setup(opts)
-    vim.o.sessionoptions = "blank,buffers,curdir,folds,help,tabpages,winsize,winpos,localoptions"
+    vim.o.sessionoptions = "blank,buffers,curdir,folds,help,tabpages,winsize,winpos"
   end
 }

@@ -18,6 +18,8 @@ vim.o.softtabstop = 2
 -- インデント
 vim.o.expandtab = true
 vim.o.smartindent = true
+-- 標準の markdown ftplugin が sw=4 にする「推奨スタイル」を使わない
+vim.g.markdown_recommended_style = 0
 
 -- スクロール
 vim.o.scrolloff = 6
