@@ -8,6 +8,16 @@ function LeaveNvimTree()
   end
 end
 
+-- ユーザーが :terminal で開いたターミナルか
+-- sparkle の演出（星・通知などのフローティング overlay、ダッシュボード）も nvim_open_term で作った
+-- terminal バッファなので、buftype だけで探すとそれを掴んでしまう。どちらも unlisted なので除外する
+local function is_user_terminal(buf)
+  return vim.api.nvim_buf_is_valid(buf)
+    and vim.bo[buf].buftype == 'terminal'
+    and vim.bo[buf].buflisted
+    and vim.bo[buf].filetype ~= 'sparkle'
+end
+
 --terminal
 function toggle_terminal()
   local bufnr = vim.fn.bufnr('%') -- 現在のバッファ番号を取得
@@ -15,7 +25,7 @@ function toggle_terminal()
 
   -- 既に開いているターミナルを探す
   for _, buf in ipairs(vim.api.nvim_list_bufs()) do
-    if vim.bo[buf].buftype == 'terminal' then
+    if is_user_terminal(buf) then
       term_bufnr = buf
       break
     end
@@ -24,7 +34,7 @@ function toggle_terminal()
   if term_bufnr then -- 既にターミナルが起動されている（バッファが存在する）場合
     -- もしターミナルがウィンドウとして開いていたら閉じる
     for _, win in ipairs(vim.api.nvim_list_wins()) do
-      if vim.api.nvim_win_get_buf(win) == term_bufnr then
+      if vim.api.nvim_win_get_buf(win) == term_bufnr and vim.api.nvim_win_get_config(win).relative == '' then
         vim.api.nvim_win_hide(win)
         return
       end
